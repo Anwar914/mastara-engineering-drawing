@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rundlauf mit der Messuhr</title>
+<meta name="description" content="Rundlaufprüfung einer Welle Ø35 k6 zwischen Spitzen: Messuhr mit Vorspannung ansetzen, nullen, eine Umdrehung drehen, ablesen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0e10}
+/* the kit's own chrome is replaced by the lesson overlay below */
+.lab-prompt,.lab-pills,.lab-modes,.lab-how,.lab-scale,.lab-beat,.lab-side,.lab-cursor{display:none!important}
+.pt{position:fixed;inset:0;z-index:5;pointer-events:none;color:#f1efe9;font-family:"IBM Plex Sans Condensed","IBM Plex Sans Arabic",system-ui,sans-serif}
+.pt *{box-sizing:border-box}
+.pt button{pointer-events:auto;font:inherit;cursor:pointer}
+.pt-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pt-dwg{display:flex;align-items:center;gap:8px;background:rgba(18,20,24,.78);border:1px solid #2e3238;border-radius:8px;padding:6px 10px;font:500 13px/1.2 "IBM Plex Mono",ui-monospace,monospace;color:#d9d6ce;direction:ltr}
+.pt-dwg .fcf{display:inline-flex;border:1.5px solid #d9d6ce;border-radius:2px}
+.pt-dwg .fcf span{padding:1px 6px;border-inline-start:1.5px solid #d9d6ce}
+.pt-dwg .fcf span:first-child{border:0}
+.pt-dwg small{font:500 11px/1 "IBM Plex Sans Condensed",sans-serif;color:#8e8c86;letter-spacing:.04em;text-transform:uppercase}
+.pt-part{display:flex;border:1px solid #2e3238;border-radius:8px;overflow:hidden;background:rgba(18,20,24,.78)}
+.pt-part button{background:none;border:0;color:#a4a199;padding:6px 10px;font-size:13px;font-weight:500;min-height:32px}
+.pt-part button[aria-pressed=true]{background:#f1efe9;color:#111}
+.pt-cap{position:absolute;left:16px;right:16px;top:58px;max-width:640px}
+.pt-cap h2{margin:0;font-weight:700;font-size:clamp(22px,4.2vw,38px);line-height:1.04;letter-spacing:-.01em;text-wrap:balance}
+.pt-cap h2 em{font-style:normal;color:var(--key,#58a6ff)}
+.pt-cap p{margin:4px 0 0;font:700 clamp(17px,3vw,26px)/1.3 "IBM Plex Sans Arabic",sans-serif;color:#d9d6ce}
+.pt-cap p em{font-style:normal;color:var(--key,#58a6ff)}
+.pt-cap .ar{direction:rtl;text-align:left}
+.pt-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pt-chip{max-width:100%;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font:500 13px/1.2 "IBM Plex Sans Condensed","IBM Plex Sans Arabic",sans-serif;background:rgba(241,239,233,.1);border:1px solid rgba(241,239,233,.18);color:#e8e5dd}
+.pt-chip i{width:7px;height:7px;border-radius:50%;background:var(--c,#58a6ff);font-style:normal}
+.pt-chip.warn{--c:#ff5a4f}
+.pt-chip.ok{--c:#3fcf8e}
+.pt-read{position:absolute;right:14px;bottom:64px;text-align:right;direction:ltr;background:rgba(18,20,24,.82);border:1px solid #2e3238;border-radius:10px;padding:8px 12px;min-width:176px}
+.pt-read .lbl{font:500 11px/1.2 "IBM Plex Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8e8c86}
+.pt-read .big{font:500 30px/1.1 "IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.pt-read .big small{font-size:14px;color:#a4a199;margin-left:4px}
+.pt-read .sub{font:500 12.5px/1.35 "IBM Plex Mono",ui-monospace,monospace;color:#bdbab2;font-variant-numeric:tabular-nums}
+.pt-read .verdict{margin-top:3px;font:700 14px/1.3 "IBM Plex Sans Condensed","IBM Plex Sans Arabic",sans-serif}
+.pt-read .verdict.ok{color:#3fcf8e}.pt-read .verdict.bad{color:#ff5a4f}
+.pt-steps{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:6px;align-items:center}
+.pt-steps button{flex:1 1 0;min-width:0;min-height:40px;border-radius:8px;border:1px solid #2e3238;background:rgba(18,20,24,.82);color:#bdbab2;font-size:13.5px;font-weight:500;padding:4px 8px;text-align:left;display:flex;align-items:center;gap:7px;white-space:nowrap;overflow:hidden}
+.pt-steps button b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#2a2d33;color:#f1efe9;font:700 12px/1 "IBM Plex Mono",monospace;flex:none}
+.pt-steps button span{overflow:hidden;text-overflow:ellipsis}
+.pt-steps button[aria-current=step]{border-color:var(--key,#58a6ff);color:#f1efe9}
+.pt-steps button[aria-current=step] b{background:var(--key,#58a6ff);color:#0d0e10}
+.pt-steps .play{flex:0 0 auto;width:40px;justify-content:center;padding:0}
+.pt button:focus-visible{outline:2px solid #e58c28;outline-offset:2px}
+.pt-gap{position:absolute;pointer-events:none;display:none;font:500 12px/1.2 "IBM Plex Sans Condensed",sans-serif;color:#ff8a80;white-space:nowrap;transform:translate(28px,-50%)}
+.pt-fade{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(0,0,0,.55));opacity:0;transition:opacity .6s ease}
+.pt-fade.on{opacity:1}
+@media (max-width:620px){
+  .pt-dwg{white-space:nowrap;padding:5px 8px;font-size:12px}
+  .pt-part button{font-size:12px;padding:5px 7px;white-space:nowrap}
+  .pt-steps button span{display:none}
+  .pt-steps button{justify-content:center;padding:0}
+  .pt-read{bottom:62px;right:10px;min-width:0;padding:6px 10px}
+  .pt-read .big{font-size:24px}
+  .pt-cap{top:54px;left:12px;right:12px}
+  .pt-dwg small{display:none}
+}
+@media (max-height:430px){.pt-cap p{display:none}.pt-chips{margin-top:6px}}
+</style>
+</head>
+<body>
+<div class="pt" id="pt">
+  <div class="pt-fade" id="fade"></div>
+  <div class="pt-top">
+    <div class="pt-dwg" aria-label="Zeichnungsangabe: Durchmesser 35 k6, Rundlauf 0,02 bezogen auf A"><small id="dwgLbl">Zeichnung</small> Ø35 k6 <span class="fcf"><span>↗</span><span>0,02</span><span>A</span></span></div>
+    <div class="pt-part" role="group" id="partGroup">
+      <button type="button" data-part="good" aria-pressed="true">Gutteil · سليمة</button>
+      <button type="button" data-part="bad" aria-pressed="false">Ausschuss · معيبة</button>
+    </div>
+  </div>
+  <div class="pt-cap">
+    <h2 id="capDe" lang="de" aria-live="polite"></h2>
+    <p id="capAr" class="ar" lang="ar" dir="rtl"></p>
+    <div class="pt-chips" id="chips"></div>
+  </div>
+  <div class="pt-gap" id="gapTag">Spalt überzeichnet · الفجوة مكبّرة</div>
+  <div class="pt-read" id="read" aria-live="off">
+    <div class="lbl" id="readLbl">Anzeige</div>
+    <div class="big"><span id="readV">0,000</span><small>mm</small></div>
+    <div class="sub" id="readSub">&nbsp;</div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+  <nav class="pt-steps" aria-label="Schritte · الخطوات" id="steps"></nav>
+</div>
+
+<!-- lab-kit:start -->
+<script type="module" src="./lab-kit.js"></script>
+<!-- lab-kit:end -->
+<script type="module">
+/*
+ * Rundlaufprüfung zwischen Spitzen (circular runout, ISO 1101 ↗ 0,02 A).
+ * Real sizes in metres:
+ *   inspection bench 0.50 × 0.18, cast iron, centre height 0.16 above the bench top's foot
+ *   shaft: Ø25 journals, Ø35 k6 measuring section (0.13 long), Ø40 shoulder, total length 0.26, centre holes 60°
+ *   dial indicator: case Ø58, 0.01 mm per division, 100 divisions per revolution (1 mm), counter 0–10 mm,
+ *   stem Ø8, plunger Ø4 with a Ø2 ball tip; magnetic base 60 × 55 × 50, rod Ø12, arm Ø10
+ * Model (mm):
+ *   radial deviation of the section under the tip  h(θ) = e·cos θ + a2·cos(2θ + φ)
+ *   plunger travel d = max(0, h(θ) + p), p = preload (negative = gap, no contact)
+ *   reading r = d − z0 (z0 = travel at the moment the bezel was zeroed)
+ *   runout = max r − min r over one full turn; pass when ≤ 0.02 mm
+ */
+const { THREE, Lab, MAT, GEO, clamp, lerp, ease } = window.LabKit
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+const lab = new Lab({
+  prompt: 'Rundlauf mit der Messuhr', no: 1, title: 'Rundlauf', sub: 'Messuhr zwischen Spitzen',
+  size: 0.5, theme: 'night', frame: 'center', autoOrbit: false,
+  view: { az: 28, el: 16, dist: 1.25, target: [0, 0.15, 0], fov: 28 },
+  cut: { a: [0, 0, 1], b: [0, 1, 0] },
+})
+lab.controlsOrbit.minDistance = 0.12
+lab.bloom.strength = 0.16; lab.bloom.threshold = 1.4
+
+const X = (g) => g.rotateZ(-Math.PI / 2)  // lathe axis +Y → +X
+const Z = (g) => g.rotateX(Math.PI / 2)   // lathe axis +Y → +Z
+
+// ---------------------------------------------------------------- bench
+const castIron = MAT.paint({ color: [0.045, 0.06, 0.075], roughness: 0.55, clearcoat: 0.15 })
+const ground = MAT.steel({ roughness: 0.22, finish: 'brushed' })
+const CY = 0.16                  // centre height (shaft axis)
+lab.mesh(GEO.rbox(0.5, 0.04, 0.18, 0.006), castIron, { name: 'Bench', pos: [0, 0.02, 0], explode: [0, -0.04, 0] })
+lab.mesh(GEO.rbox(0.48, 0.01, 0.16, 0.002), ground, { name: 'Bench top', pos: [0, 0.045, 0], explode: [0, -0.02, 0] })
+// two centre heads (Spitzenböcke) with quill, 60° centre and clamp lever
+const shaftL = 0.26
+for (const s of [-1, 1]) {
+  const head = new THREE.Group(); head.name = s < 0 ? 'Centre head left' : 'Centre head right'
+  const body = new THREE.Mesh(GEO.rbox(0.06, 0.13, 0.08, 0.006), castIron); body.position.set(s * 0.185, 0.05 + 0.065, 0)
+  const cap = new THREE.Mesh(X(GEO.disc(0.026, 0.06, 0.003)), castIron); cap.position.set(s * 0.185, CY, 0)
+  const quill = new THREE.Mesh(X(GEO.disc(0.011, 0.03, 0.001)), ground); quill.position.set(s * (0.155 - 0.015 + 0.03 / 2 - 0.0), CY, 0)
+  // centre: cone from Ø16 at the quill face to the point inside the centre hole
+  const tipX = shaftL / 2 - 0.005
+  const coneLen = 0.155 - 0.03 / 2 - 0.0 - tipX
+  const cone = new THREE.Mesh(X(GEO.lathe([[0, 0], [0.008, 0], [0.008, 0.002], [0.0005, coneLen], [0, coneLen]], 64)), MAT.chrome({ roughness: 0.12 }))
+  cone.scale.x = -s; cone.position.set(s * (tipX + coneLen), CY, 0)
+  const lever = new THREE.Mesh(GEO.pipe([[0, 0, 0], [0, 0.03, 0.01], [0, 0.045, 0.035]], 0.003), MAT.steelDark())
+  lever.position.set(s * 0.185, CY + 0.026, 0)
+  const knob = new THREE.Mesh(GEO.disc(0.007, 0.012), MAT.plastic()); knob.rotation.x = Math.PI / 2 - 0.4; knob.position.set(s * 0.185, CY + 0.026 + 0.045, 0.038)
+  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.0055, 0.0055, 0.005, 6), MAT.steelDark()); b1.position.set(s * 0.185 - 0.02, 0.0525, 0.045)
+  const b2 = b1.clone(); b2.position.x = s * 0.185 + 0.02
+  head.add(body, cap, quill, cone, lever, knob, b1, b2)
+  lab.add(head, { name: head.name, explode: [s * 0.08, 0, 0] })
+}
+
+// ---------------------------------------------------------------- shaft (rotates about its axis)
+const shaft = new THREE.Group(); shaft.name = 'Shaft'
+shaft.position.set(0, CY, 0)
+const L2 = shaftL / 2, ch = 0.001
+const prof = [
+  [0, -L2 + 0.006], [0.004, -L2], [0.0115, -L2], [0.0125, -L2 + ch],             // centre hole + chamfer
+  [0.0125, -0.09 - ch], [0.0135, -0.09], [0.0175 - ch, -0.09], [0.0175, -0.09 + ch], // Ø25 journal → Ø35
+  [0.0175, 0.04], [0.0195, 0.04], [0.02, 0.04 + ch], [0.02, 0.07 - ch], [0.0195, 0.07], // Ø40 shoulder
+  [0.0125, 0.07], [0.0125, L2 - ch], [0.0115, L2], [0.004, L2], [0, L2 - 0.006],
+]
+const shaftMesh = new THREE.Mesh(X(GEO.lathe(prof, 128)), MAT.steel({ roughness: 0.32 }))
+shaft.add(shaftMesh)
+// a marker line so the turn is visible, and a lathe dog (Drehherz) on the left journal
+const mark = new THREE.Mesh(GEO.rbox(0.05, 0.0012, 0.003, 0.0004), MAT.paint({ color: [0.92, 0.9, 0.84], roughness: 0.6 }))
+mark.position.set(-0.04, 0, 0.0176); mark.rotation.x = Math.PI / 2
+shaft.add(mark)
+const dog = new THREE.Mesh(X(GEO.tube(0.022, 0.0125, 0.014)), MAT.steelDark()); dog.position.x = -0.112
+const dogTail = new THREE.Mesh(GEO.rbox(0.008, 0.034, 0.008, 0.002), MAT.steelDark()); dogTail.position.set(-0.112, -0.036, 0)
+const dogScrew = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.016, 6), MAT.chrome()); dogScrew.position.set(-0.112, 0.028, 0)
+shaft.add(dog, dogTail, dogScrew)
+lab.add(shaft, { name: 'Welle Ø35 k6', explode: [0, 0.07, 0] })
+
+// ---------------------------------------------------------------- magnetic stand
+const MX = -0.03, MZ = -0.068          // measuring plane x, stand position z
+const standBase = new THREE.Group()
+standBase.add(new THREE.Mesh(GEO.rbox(0.06, 0.055, 0.05, 0.004), MAT.paint({ color: [0.07, 0.07, 0.075], roughness: 0.4 })))
+const swKnob = new THREE.Mesh(X(GEO.disc(0.011, 0.01)), MAT.plastic({ color: [0.8, 0.12, 0.08] })); swKnob.position.set(0.035, 0.008, 0)
+const sw = new THREE.Mesh(GEO.rbox(0.004, 0.022, 0.006, 0.0015), MAT.plastic({ color: [0.8, 0.12, 0.08] })); sw.position.set(0.042, 0.008 + 0.008, 0)
+const poles = new THREE.Mesh(GEO.rbox(0.062, 0.006, 0.052, 0.002), ground); poles.position.y = -0.0245
+standBase.add(swKnob, sw, poles)
+standBase.position.set(MX, 0.05 + 0.0275, MZ)
+lab.add(standBase, { name: 'Magnetic base', explode: [0, 0, -0.08] })
+const rodTop = 0.29
+const rod = lab.mesh(GEO.disc(0.006, rodTop - 0.105, 0.0008), MAT.chrome({ roughness: 0.14 }), { name: 'Rod Ø12', pos: [MX, (0.105 + rodTop) / 2, MZ], explode: [0, 0.06, -0.08] })
+
+// the indicator assembly moves as one (gap → contact → preload); the plunger moves inside it
+const gauge = new THREE.Group(); gauge.name = 'Gauge'
+const TIP0 = CY + 0.0175                // contact height on the Ø35 section
+const CASE_R = 0.029, CASE_T = 0.024
+const caseY = TIP0 + 0.007 + 0.018 + 0.006 + CASE_R  // ball, plunger, stem, lug
+gauge.userData.caseY = caseY
+// case: aluminium body with a chrome bezel; axis along +Z (face toward the viewer)
+const caseBody = new THREE.Mesh(Z(GEO.lathe([[0, -CASE_T / 2], [CASE_R - 0.002, -CASE_T / 2], [CASE_R, -CASE_T / 2 + 0.002], [CASE_R, CASE_T / 2 - 0.005], [0, CASE_T / 2 - 0.005]], 96)), MAT.chrome({ roughness: 0.18 }))
+caseBody.position.set(0, caseY, 0)
+const bezel = new THREE.Group(); bezel.position.set(0, caseY, 0)
+const bezelRing = new THREE.Mesh(Z(GEO.lathe([[CASE_R - 0.004, CASE_T / 2 - 0.006], [CASE_R + 0.0012, CASE_T / 2 - 0.006], [CASE_R + 0.0012, CASE_T / 2], [CASE_R - 0.0025, CASE_T / 2 + 0.0008], [CASE_R - 0.004, CASE_T / 2 + 0.0008]], 128)), MAT.chrome({ roughness: 0.14 }))
+bezel.add(bezelRing)
+// dial: fixed inner plate (counter dial, units) and the rotating outer scale (on the bezel)
+function dialTexture(kind) {
+  const N = 1024, c = document.createElement('canvas'); c.width = c.height = N
+  const g = c.getContext('2d'), m = N / 2
+  if (kind === 'scale') {
+    g.fillStyle = '#f4f2ec'; g.beginPath(); g.arc(m, m, m, 0, Math.PI * 2); g.fill()
+    g.strokeStyle = '#141414'; g.fillStyle = '#141414'; g.lineCap = 'butt'
+    for (let i = 0; i < 100; i++) {
+      const a = (i / 100) * Math.PI * 2 - Math.PI / 2
+      const L = i % 10 === 0 ? 70 : i % 5 === 0 ? 52 : 34
+      g.lineWidth = i % 10 === 0 ? 6 : 3.4
+      g.beginPath(); g.moveTo(m + Math.cos(a) * (m - 14), m + Math.sin(a) * (m - 14)); g.lineTo(m + Math.cos(a) * (m - 14 - L), m + Math.sin(a) * (m - 14 - L)); g.stroke()
+    }
+    g.font = '600 62px "IBM Plex Sans Condensed", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'
+    for (let i = 0; i < 100; i += 10) {
+      const a = (i / 100) * Math.PI * 2 - Math.PI / 2, R = m - 140
+      g.fillText(String(i), m + Math.cos(a) * R, m + Math.sin(a) * R)
+    }
+  } else {
+    g.fillStyle = '#f4f2ec'; g.beginPath(); g.arc(m, m, m, 0, Math.PI * 2); g.fill()
+    // counter dial 0–10 mm at the top
+    const cx = m, cy = m - 175, R = 118
+    g.strokeStyle = '#141414'; g.lineWidth = 3
+    g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke()
+    g.font = '600 30px "IBM Plex Sans Condensed", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#141414'
+    for (let i = 0; i < 10; i++) {
+      const a = (i / 10) * Math.PI * 2 - Math.PI / 2
+      g.lineWidth = 4; g.beginPath(); g.moveTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); g.lineTo(cx + Math.cos(a) * (R - 22), cy + Math.sin(a) * (R - 22)); g.stroke()
+      if (i % 2 === 0) g.fillText(String(i), cx + Math.cos(a) * (R - 46), cy + Math.sin(a) * (R - 46))
+    }
+    g.font = '600 40px "IBM Plex Sans Condensed", Arial, sans-serif'
+    g.fillText('0,01 mm', m, m + 150)
+    g.font = '500 28px "IBM Plex Sans Condensed", Arial, sans-serif'; g.fillStyle = '#555'
+    g.fillText('0 – 10 mm', m, m + 196)
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
+  return t
+}
+const faceZ = CASE_T / 2 - 0.0048
+const scaleMat = MAT.enamel({ color: [1, 1, 1], map: dialTexture('scale'), noCap: true })
+const scale = new THREE.Mesh(new THREE.CircleGeometry(CASE_R - 0.004, 128), scaleMat); scale.position.z = faceZ
+bezel.add(scale)
+const innerMat = MAT.enamel({ color: [1, 1, 1], map: dialTexture('inner'), noCap: true })
+document.fonts?.ready.then(() => { for (const [m, k] of [[scaleMat, 'scale'], [innerMat, 'inner']]) { m.map.dispose(); m.map = dialTexture(k); m.needsUpdate = true } })
+const inner = new THREE.Mesh(new THREE.CircleGeometry(CASE_R - 0.0125, 128), innerMat); inner.position.set(0, caseY, faceZ + 0.0002)
+// main needle (pivot at the centre) and the counter needle
+const needleMat = MAT.plastic({ color: [0.02, 0.02, 0.02], roughness: 0.3 })
+const needle = new THREE.Group(); needle.position.set(0, caseY, faceZ + 0.0012)
+const nShape = new THREE.Shape(); nShape.moveTo(-0.0009, -0.007); nShape.lineTo(0.0009, -0.007); nShape.lineTo(0.00035, CASE_R - 0.0065); nShape.lineTo(-0.00035, CASE_R - 0.0065); nShape.closePath()
+needle.add(new THREE.Mesh(GEO.extrude(nShape, 0.0005, 0.0001), needleMat))
+needle.add(new THREE.Mesh(Z(GEO.disc(0.0022, 0.0012)), MAT.chrome()))
+const counterC = [0, caseY + (175 / 512) * (CASE_R - 0.0125), faceZ + 0.0008]
+const counter = new THREE.Group(); counter.position.set(...counterC)
+const cShape = new THREE.Shape(); cShape.moveTo(-0.0005, -0.001); cShape.lineTo(0.0005, -0.001); cShape.lineTo(0.0002, 0.0033); cShape.lineTo(-0.0002, 0.0033); cShape.closePath()
+counter.add(new THREE.Mesh(GEO.extrude(cShape, 0.0003, 0.00005), MAT.plastic({ color: [0.75, 0.08, 0.06] })))
+// crystal, stem, plunger, ball tip, lift cap, back lug
+const crystal = new THREE.Mesh(Z(GEO.disc(CASE_R - 0.0028, 0.0016, 0.0005)), MAT.glass({ transmission: 0, transparent: true, opacity: 0.14, roughness: 0.02, clearcoat: 1 })); crystal.position.set(0, caseY, CASE_T / 2 - 0.0002)
+crystal.userData.noAO = true
+const stem = new THREE.Mesh(GEO.disc(0.004, 0.018, 0.0005), MAT.chrome({ roughness: 0.1 })); stem.position.set(0, caseY - CASE_R - 0.009 + 0.0015, 0)
+const topStem = new THREE.Mesh(GEO.disc(0.003, 0.012, 0.0004), MAT.chrome({ roughness: 0.1 })); topStem.position.set(0, caseY + CASE_R + 0.005, 0)
+const lug = new THREE.Mesh(GEO.rbox(0.014, 0.014, 0.012, 0.002), MAT.chrome({ roughness: 0.2 })); lug.position.set(0, caseY, -CASE_T / 2 - 0.004)
+const plunger = new THREE.Group()
+const pRod = new THREE.Mesh(GEO.disc(0.002, 0.026, 0.0003), MAT.stainless({ roughness: 0.12 })); pRod.position.y = 0.007 + 0.013 - 0.001
+const pBall = new THREE.Mesh(new THREE.SphereGeometry(0.0021, 32, 16), MAT.ruby({ color: [0.85, 0.82, 0.78], transmission: 0, roughness: 0.08, metalness: 0 })); pBall.position.y = 0.0021
+const liftCap = new THREE.Mesh(GEO.disc(0.0045, 0.004, 0.0008), MAT.plastic()); liftCap.position.y = caseY + CASE_R + 0.013 - TIP0
+plunger.add(pRod, pBall, liftCap)
+plunger.position.y = TIP0
+gauge.add(caseBody, bezel, inner, needle, counter, crystal, stem, topStem, lug, plunger)
+// arm from the rod clamp to the back lug, with the clamp and the fine adjust knob
+const armZ0 = MZ, armZ1 = -CASE_T / 2 - 0.009
+const arm = new THREE.Mesh(Z(GEO.disc(0.005, armZ1 - armZ0 + 0.01, 0.0006)), MAT.chrome({ roughness: 0.14 })); arm.position.set(MX + 0.0, caseY, (armZ0 + armZ1) / 2 - 0.005)
+const clamp1 = new THREE.Mesh(GEO.rbox(0.024, 0.022, 0.024, 0.003), MAT.steelDark()); clamp1.position.set(0, caseY, MZ)
+const fine = new THREE.Mesh(X(GEO.disc(0.008, 0.008, 0.001)), MAT.steel({ finish: 'knurl', rep: [24, 1] })); fine.position.set(0.017, caseY, MZ)
+arm.position.x = 0
+gauge.add(arm, clamp1, fine)
+gauge.position.set(MX, 0, 0)
+lab.add(gauge, { name: 'Messuhr', explode: [0, 0.09, 0.03] })
+crystal.castShadow = false
+// the clamp slides on the rod: the rod is long enough for the whole travel
+// gap marker (only while there is no contact)
+const gapMat = MAT.glow({ emissive: [1, 0.12, 0.08], emissiveIntensity: 3 })
+const gapBar = new THREE.Mesh(new THREE.CylinderGeometry(0.0011, 0.0011, 1, 24, 1, false), gapMat)
+gapBar.material.transparent = true; gapBar.material.opacity = 0.9; gapBar.userData.noAO = true; gapBar.castShadow = false
+gapBar.position.set(MX, TIP0, 0.0026); lab.machine.add(gapBar)
+
+// ---------------------------------------------------------------- solver
+const PARTS = {
+  good: { e: 0.0072, a2: 0.0016, ph: 0.9 },
+  bad: { e: 0.0128, a2: 0.0022, ph: 0.4 },
+}
+let part = 'good'
+const h = (th) => { const p = PARTS[part]; return p.e * Math.cos(th) + p.a2 * Math.cos(2 * th + p.ph) }
+const TOL = 0.02
+const S = { theta: 0, p: -0.05, z0: 0, d: 0, zeroed: false, min: Infinity, max: -Infinity, turned: 0, lift: 0.0012 }
+// visual gap in metres (drawn larger than the real 0.05 mm so it can be seen)
+const fmtMM = (v, n = 3) => { const r = Math.round(v * 10 ** n) / 10 ** n; return (r < 0 ? '−' : '') + Math.abs(r).toFixed(n).replace('.', ',') }
+
+// ---------------------------------------------------------------- steps (timeline per step)
+const KEY = { blue: '#58a6ff', red: '#ff5a4f', green: '#3fcf8e', amber: '#f0b23a' }
+const V = {
+  wide: { az: 28, el: 14, dist: 1.3, target: [0, 0.2, 0], fov: 28, frameX: 0.06 },
+  tip: { az: 12, el: 6, dist: 0.22, target: [MX, TIP0 + 0.006, 0], fov: 22, frameX: 0.14 },
+  dial: { az: 14, el: 8, dist: 0.46, target: [MX, 0.222, 0], fov: 24, frameX: 0.18 },
+  run: { az: 32, el: 12, dist: 0.76, target: [MX + 0.02, 0.212, 0], fov: 26, frameX: 0.2 },
+}
+const STEPS = [
+  {
+    key: KEY.red, len: 5.5, view: V.wide, de: 'Ohne Vorspannung', ar: 'بدون تحميل مسبق',
+    capDe: 'Zeiger rührt sich <em>nicht</em>?', capAr: 'المؤشر <em>لا يتحرك</em>؟',
+    chips: () => [['warn', 'Welle dreht · العمود يدور'], ['warn', 'Anzeige bleibt 0 · القراءة ثابتة']],
+    enter() { S.p = -0.05; S.lift = 0.0012; S.zeroed = false; S.z0 = 0; resetTrack() },
+    tick(t, dt) { S.theta += dt * 1.1 }, dim: true,
+  },
+  {
+    key: KEY.red, len: 5, view: V.tip, de: 'Spalt sehen', ar: 'رؤية الفجوة',
+    capDe: 'Ohne Vorspannung: Bolzen <em>in der Luft</em>.', capAr: 'بدون تحميل مسبق: رأس القياس <em>في الهواء</em>.',
+    chips: () => [['warn', 'Nahaufnahme · Spalt überzeichnet'], ['warn', 'لقطة مقرّبة · الفجوة مكبّرة']],
+    enter() { S.p = -0.05; S.lift = 0.0012; S.zeroed = false; S.z0 = 0 },
+    tick(t, dt) { S.theta += dt * 0.6 }, gap: true,
+  },
+  {
+    key: KEY.blue, len: 6.5, view: V.dial, de: 'Vorspannen · Nullen', ar: 'تحميل وتصفير',
+    capDe: 'Mit <em>Vorspannung</em> ansetzen. Dann <em>nullen</em>.', capAr: 'ضع الساعة <em>بتحميل مسبق</em> ثم <em>صفّر</em> التدريج.',
+    chips: (t) => [[t > 2.4 ? 'ok' : '', `Vorspannung ${fmtMM(Math.max(0, S.p), 2)} mm · تحميل مسبق`], [S.zeroed ? 'ok' : '', S.zeroed ? 'genullt ✓ · تم التصفير' : 'nullen … · تصفير …']],
+    enter() { S.theta = 0; S.zeroed = false; S.z0 = 0; S.p = -0.05; S.lift = 0.0012; resetTrack() },
+    tick(t) {
+      const k = ease.io(clamp((t - 0.3) / 2.2))
+      S.p = lerp(-0.05, 0.3, k); S.lift = lerp(0.0012, 0, clamp(k * 1.8))
+      const zk = ease.io(clamp((t - 3.2) / 1.6))
+      S.z0 = lerp(0, S.d0 ?? 0, zk); S.zeroed = zk >= 1
+      if (t < 3.2) S.d0 = Math.max(0, h(S.theta) + S.p)
+    },
+  },
+  {
+    key: KEY.green, len: 9, view: V.run, de: 'Drehen · Ablesen', ar: 'تدوير وقراءة',
+    capDe: 'Welle <em>eine Umdrehung</em> drehen. Ausschlag ablesen.', capAr: 'أدِر العمود <em>دورة كاملة</em> واقرأ الانحراف.',
+    chips: () => [['ok', 'Vorspannung ✓ · تحميل مسبق'], ['ok', 'genullt ✓ · مُصفَّر']],
+    enter() {
+      S.p = 0.3; S.lift = 0; S.theta = 0
+      S.z0 = Math.max(0, h(0) + S.p); S.zeroed = true; resetTrack()
+    },
+    tick(t) {
+      const k = ease.io(clamp((t - 0.6) / 6.5))
+      const th = k * Math.PI * 2
+      S.theta = th; S.turned = k
+    }, track: true,
+  },
+]
+function resetTrack() { S.min = Infinity; S.max = -Infinity; S.turned = 0 }
+
+// ---------------------------------------------------------------- UI
+const $ = (id) => document.getElementById(id)
+const stepsNav = $('steps')
+const playBtn = document.createElement('button'); playBtn.type = 'button'; playBtn.className = 'play'
+stepsNav.append(playBtn)
+const stepBtns = STEPS.map((s, i) => {
+  const b = document.createElement('button'); b.type = 'button'
+  b.innerHTML = `<b>${i + 1}</b><span>${s.de} · <span lang="ar">${s.ar}</span></span>`
+  b.title = `${s.de} · ${s.ar}`
+  b.addEventListener('click', () => { auto = false; go(i) })
+  stepsNav.append(b); return b
+})
+let auto = !reduce, cur = -1, tStep = 0, camFrom = null, camTo = null, camT = 1
+const setPlay = () => { playBtn.textContent = auto ? '❚❚' : '▶'; playBtn.setAttribute('aria-label', auto ? 'Pause · إيقاف' : 'Abspielen · تشغيل') }
+playBtn.addEventListener('click', () => { auto = !auto; if (auto && cur === STEPS.length - 1 && tStep >= STEPS[cur].len) go(0); setPlay() })
+document.querySelectorAll('#partGroup button').forEach((b) => b.addEventListener('click', () => {
+  part = b.dataset.part
+  document.querySelectorAll('#partGroup button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+  if (cur === 3) go(3); else resetTrack()
+}))
+function go(i) {
+  cur = i; tStep = 0
+  const s = STEPS[i]
+  document.documentElement.style.setProperty('--key', s.key)
+  stepBtns.forEach((b, j) => { if (j === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current') })
+  $('capDe').innerHTML = s.capDe; $('capAr').innerHTML = s.capAr
+  $('fade').classList.toggle('on', !!s.dim)
+  s.enter()
+  camFrom = { ...lab.view, target: [...lab.view.target] }
+  // start from where the user's orbit left the camera
+  const t = lab.controlsOrbit.target.clone().divideScalar(lab.k), off = lab.camera.position.clone().sub(lab.controlsOrbit.target)
+  const d = off.length() / 2.4
+  camFrom = { az: THREE.MathUtils.radToDeg(Math.atan2(off.x, off.z)), el: THREE.MathUtils.radToDeg(Math.asin(off.y / off.length())), dist: d, target: t.toArray(), fov: lab.camera.fov, frameX: lab.view.frameX ?? 0 }
+  camTo = fit(s.view); camT = reduce ? 1 : 0
+  if (reduce) applyCam(camTo)
+}
+// tall frames (phones): subject centred and lower, so the captions on top stay clear
+function fit(v) {
+  if (innerWidth / innerHeight >= 0.85) return v
+  const dist = v.dist * 1.45, dm = dist * lab.size, dy = 0.42 * dm * Math.tan(THREE.MathUtils.degToRad((v.fov ?? 30) / 2))
+  return { ...v, dist, frameX: 0, target: [v.target[0], v.target[1] + dy, v.target[2]] }
+}
+function applyCam(v) { lab.view = { ...lab.view, ...v }; lab._applyView(lab.view) }
+const lerpView = (a, b, k) => {
+  let da = b.az - a.az; da = ((da + 540) % 360) - 180
+  // distance eases in log space, so a far → near move does not rush at the end
+  return { az: a.az + da * k, el: lerp(a.el, b.el, k), dist: Math.exp(lerp(Math.log(a.dist), Math.log(b.dist), k)), fov: lerp(a.fov ?? 30, b.fov ?? 30, k), frameX: lerp(a.frameX ?? 0, b.frameX ?? 0, k), target: a.target.map((x, i) => lerp(x, b.target[i], k)) }
+}
+setPlay()
+
+let wall = performance.now(), lastChips = ''
+lab.onTick(() => {
+  const now = performance.now(), dt = Math.min(0.5, (now - wall) / 1000); wall = now
+  if (cur < 0) return
+  const s = STEPS[cur]
+  tStep += dt
+  if (camT < 1) { camT = Math.min(1, camT + dt / 1.6); applyCam(lerpView(camFrom, camTo, ease.io(camT))) }
+  s.tick(Math.min(tStep, s.len), dt)
+  if (auto && tStep > s.len + 0.6) { if (cur < STEPS.length - 1) go(cur + 1); else { auto = false; setPlay() } }
+  // solver → readings
+  S.d = Math.max(0, h(S.theta) + S.p)
+  const r = S.d - S.z0
+  if (s.track && S.turned > 0) { S.min = Math.min(S.min, r); S.max = Math.max(S.max, r) }
+  // solver → motion
+  shaft.rotation.x = S.theta
+  gauge.position.y = S.lift
+  plunger.position.y = TIP0 + S.d / 1000 - S.lift * 0                // plunger is pushed in by the travel
+  needle.rotation.z = -(S.d % 1) * Math.PI * 2
+  counter.rotation.z = -(S.d / 10) * Math.PI * 2
+  bezel.rotation.z = -(S.z0 % 1) * Math.PI * 2
+  // gap marker spans from the shaft top to the ball
+  const gapM = S.lift + Math.max(0, -(h(S.theta) + S.p)) / 1000
+  gapBar.visible = !!s.gap || (cur === 2 && gapM > 0.0001)
+  gapBar.scale.y = Math.max(1e-5, gapM); gapBar.position.y = TIP0 + gapM / 2
+  gapBar.material.emissiveIntensity = 2.4 + Math.sin(performance.now() / 180)
+  // overlay
+  const chipHtml = s.chips(tStep).map(([c, t]) => `<span class="pt-chip ${c}"><i></i>${t}</span>`).join('')
+  if (chipHtml !== lastChips) { $('chips').innerHTML = chipHtml; lastChips = chipHtml }
+  $('readV').textContent = fmtMM(r)
+  const tag = $('gapTag')
+  // (tag sits next to the gap marker)
+  if (s.gap) {
+    const p = new THREE.Vector3(MX, TIP0 + gapM / 2, 0.0026).multiplyScalar(lab.k).project(lab.camera)
+    tag.style.display = 'block'; tag.style.left = `${(p.x * 0.5 + 0.5) * innerWidth}px`; tag.style.top = `${(-p.y * 0.5 + 0.5) * innerHeight}px`
+  } else tag.style.display = 'none'
+  const verdict = $('verdict')
+  if (s.track && S.turned > 0.02) {
+    const ru = S.max - S.min, done = S.turned >= 0.9999
+    $('readLbl').textContent = 'Anzeige · القراءة'
+    $('readSub').textContent = `min ${fmtMM(S.min)} · max ${fmtMM(S.max)}`
+    if (done) {
+      const ok = ru <= TOL
+      verdict.className = 'verdict ' + (ok ? 'ok' : 'bad')
+      verdict.innerHTML = `Rundlauf ${fmtMM(ru)} ${ok ? '≤' : '>'} 0,02 ${ok ? '✓ i. O.' : '✗ n. i. O.'}<br><span lang="ar" dir="rtl">${ok ? 'مقبول' : 'مرفوض'}: <bdi dir="ltr">${fmtMM(ru)} mm</bdi></span>`
+    } else { verdict.className = 'verdict'; verdict.textContent = `${Math.round(S.turned * 360)}° · ${fmtMM(ru)} mm` }
+  } else {
+    $('readLbl').textContent = 'Anzeige · القراءة'
+    $('readSub').textContent = cur < 2 ? 'kein Kontakt · لا تلامس' : S.zeroed ? 'Skala auf 0 gedreht' : `Weg ${fmtMM(S.d, 2)} mm`
+    verdict.className = 'verdict'; verdict.textContent = ''
+  }
+})
+
+lab.start()
+go(0)
+window.pruefen = { go, S, setPart: (p) => document.querySelector(`#partGroup [data-part=${p}]`).click(), STEPS }
+</script>
+</body>
+</html>

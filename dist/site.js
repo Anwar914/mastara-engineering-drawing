@@ -1,14 +1,14 @@
 const LANGS = ["de", "en", "ar"];
-const PAGES = ["index.html", "course.html", "tolerances.html"];
+const PAGES = ["index.html", "course.html", "tolerances.html", "pruefen.html"];
 const NAV = {
-  de: ["Startseite", "Grundkurs", "Toleranzübersicht"],
-  en: ["Home", "Basic course", "Tolerance guide"],
-  ar: ["الصفحة الرئيسية", "الدورة الأساسية", "دليل التفاوتات"],
+  de: ["Startseite", "Grundkurs", "Toleranzübersicht", "Prüftechnik"],
+  en: ["Home", "Basic course", "Tolerance guide", "Inspection"],
+  ar: ["الصفحة الرئيسية", "الدورة الأساسية", "دليل التفاوتات", "تقنيات الفحص"],
 };
 const TITLES = {
-  de: ["Mastara: Form- und Lagetoleranzen", "Mastara: Grundkurs", "Mastara: Toleranzübersicht"],
-  en: ["Mastara: Geometric tolerances", "Mastara: Basic course", "Mastara: Tolerance guide"],
-  ar: ["مسطرة: تفاوتات الشكل والموقع", "مسطرة: الدورة الأساسية", "مسطرة: دليل التفاوتات"],
+  de: ["Mastara: Form- und Lagetoleranzen", "Mastara: Grundkurs", "Mastara: Toleranzübersicht", "Mastara: Prüftechnik – Rundlauf"],
+  en: ["Mastara: Geometric tolerances", "Mastara: Basic course", "Mastara: Tolerance guide", "Mastara: Inspection – circular runout"],
+  ar: ["مسطرة: تفاوتات الشكل والموقع", "مسطرة: الدورة الأساسية", "مسطرة: دليل التفاوتات", "مسطرة: تقنيات الفحص – الخفقان الدائري"],
 };
 const NAV_LABEL = { de: "Hauptnavigation", en: "Main navigation", ar: "التنقل الرئيسي" };
 const LANG_LABEL = { de: "Sprache", en: "Language", ar: "اللغة" };

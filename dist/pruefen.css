@@ -1,0 +1,28 @@
+/* Prüftechnik: Lektion Rundlauf */
+.pf { max-width: 1200px; }
+.pf-kicker { margin: 0 0 .35rem; font-family: var(--font-draw); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; font-size: .85rem; color: var(--mark); }
+:lang(ar) .pf-kicker { letter-spacing: 0; text-transform: none; font-size: .95rem; }
+.pf h1 { margin: 0; }
+.pf-stage { margin: 1.5rem 0 0; }
+.pf-stage iframe { display: block; width: 100%; height: clamp(460px, 58vw, 680px); border: 0; border-radius: 10px; background: #0d0e10; }
+.pf-stage figcaption { margin-top: .5rem; color: var(--text-secondary); font-size: .9rem; }
+.pf-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; align-items: start; }
+.pf-side { display: grid; gap: 1rem; background: none; border: 0; padding: 0; }
+.pf-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.25rem; min-width: 0; }
+.pf-card h2 { margin: .1rem 0 .75rem; }
+.pf-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: .9rem; }
+.pf-steps li { counter-increment: s; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .75rem; max-width: none; }
+.pf-steps li::before { content: counter(s); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--action); color: #fff; font-weight: 600; }
+.pf-steps b { display: block; }
+.pf-steps p { margin: .15rem 0 0; color: var(--text-secondary); }
+.pf-errors { margin: 0; padding-inline-start: 1.1rem; display: grid; gap: .45rem; }
+.pf-errors li::marker { color: var(--mark); }
+.pf-fcf { font-family: "IBM Plex Mono", ui-monospace, monospace; display: flex; align-items: center; gap: .6rem; margin: 0 0 .5rem; }
+:lang(ar) .pf-fcf { justify-content: flex-end; }
+.fcf { display: inline-flex; border: 1.5px solid var(--ink); }
+.fcf span { padding: .05rem .45rem; border-inline-start: 1.5px solid var(--ink); }
+.fcf span:first-child { border: 0; }
+.pf-formula { font-family: "IBM Plex Mono", ui-monospace, monospace; background: var(--soft); border-radius: 6px; padding: .4rem .7rem; display: inline-block; }
+:lang(ar) .pf-formula { direction: ltr; }
+.pf-model { color: var(--muted); font-size: .875rem; margin-top: 1.25rem; }
+@media (max-width: 860px) { .pf-grid { grid-template-columns: minmax(0, 1fr); } }

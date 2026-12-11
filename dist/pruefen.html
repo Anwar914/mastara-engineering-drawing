@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mastara: Prüftechnik – Rundlauf</title>
+<meta name="description" content="Rundlauf ↗ 0,02 A an einer Welle Ø35 k6 prüfen: Messuhr mit Vorspannung ansetzen, nullen, eine Umdrehung drehen, ablesen. Interaktive 3D-Szene auf Deutsch und Arabisch.">
+<script>try{var l=localStorage.getItem("edl-gps-lang");if(l==="de"||l==="en"||l==="ar"){var r=document.documentElement;r.lang=l;r.dir=l==="ar"?"rtl":"ltr"}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./style.css">
+<link id="mizan" rel="stylesheet" href="./mizan-theme.css">
+<link id="refine" rel="stylesheet" href="./refine.css">
+<link rel="stylesheet" href="./pruefen.css">
+</head>
+<body>
+<header>
+<a class="brand" href="./index.html" aria-label="Mastara"><span class="brand-ar" lang="ar">مسطرة</span><span class="brand-lat">Mastara</span></a>
+<nav class="site-nav" aria-label="Hauptnavigation"><a href="./index.html">Startseite</a><a href="./course.html">Grundkurs</a><a href="./tolerances.html">Toleranzübersicht</a><a href="./pruefen.html">Prüftechnik</a></nav>
+<label class="lang-switch"><span id="languageLabel">Sprache</span> <select id="language"><option value="de">Deutsch</option><option value="en">English</option><option value="ar" lang="ar">العربية</option></select></label>
+</header>
+<main class="pf">
+<p class="pf-kicker" data-t="kicker"></p>
+<h1 data-t="title"></h1>
+<p id="intro" data-t="intro"></p>
+
+<figure class="pf-stage">
+  <iframe src="./pruefen-3d.html" title="3D: Rundlaufprüfung mit der Messuhr" loading="lazy" allow="fullscreen"></iframe>
+  <figcaption data-t="stageNote"></figcaption>
+</figure>
+
+<div class="pf-grid">
+  <section class="pf-card">
+    <h2 data-t="stepsH"></h2>
+    <ol class="pf-steps" data-list="steps"></ol>
+  </section>
+  <aside class="pf-side">
+    <section class="pf-card pf-rule">
+      <h2 data-t="ruleH"></h2>
+      <p class="pf-fcf" dir="ltr" aria-label="Rundlauf 0,02 bezogen auf A"><span>Ø35 k6</span> <span class="fcf"><span>↗</span><span>0,02</span><span>A</span></span></p>
+      <p data-t="rule"></p>
+      <p class="pf-formula" dir="ltr">t = r<sub>max</sub> − r<sub>min</sub> ≤ 0,02 mm</p>
+    </section>
+    <section class="pf-card">
+      <h2 data-t="errorsH"></h2>
+      <ul class="pf-errors" data-list="errors"></ul>
+    </section>
+  </aside>
+</div>
+<p class="pf-model" data-t="model"></p>
+</main>
+<script type="module" src="./pruefen.js"></script>
+<script type="module" src="./streamlit-frame.js"></script>
+</body>
+</html>
