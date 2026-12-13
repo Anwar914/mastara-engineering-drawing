@@ -25,6 +25,11 @@ const T = {
       "Späne oder Grat in den Zentrierbohrungen: Der Bezug stimmt nicht.",
     ],
     model: "Rechenmodell der Szene: Abweichung unter dem Taster h(θ) = e·cos θ + a₂·cos(2θ + φ), Gutteil e = 7,2 µm, Ausschuss e = 12,8 µm. Der Spalt in der Nahaufnahme ist überzeichnet (real 0,05 mm).",
+    rigsH: "Prüfstände in 3D",
+    rigsIntro: "Vier Messplätze aus der Werkstatt, jeder als 3D-Modell, das man drehen, aufschneiden und zerlegen kann. Jede Zahl auf dem Bildschirm kommt aus demselben Rechenmodell, das die Teile bewegt.",
+    rigFilm: "Film",
+    rigOpen: "3D öffnen",
+    rigs: [["formmessgeraet", "Formmessgerät", "Rundheit, Rund- und Planlauf, Zylinderform und Geradheit an einer Stufenwelle. Polardiagramm mit Ausgleichskreis, Luftlager im Schnitt.", "○ ↗ ⌭ —"], ["kmg", "Koordinatenmessgerät", "Bezüge A, B, C antasten, Bohrung nach Gauß ausgleichen, Positionsabweichung rechnen. Mit Raumtemperatur und Taster-Crash.", "⌖ 0,2 | A | B | C"], ["sinuslineal", "Sinuslineal", "Endmaße stapeln, bis die 30°-Fläche waagerecht liegt, dann misst die Messuhr nur noch den Winkelfehler. Mit Span unter der Rolle.", "∠ 0,06 | A"], ["messplatte", "Messplatte", "Parallelität zu A und Ebenheit im Raster messen. Zeigt, warum zu wenige Punkte zu kleine Werte liefern.", "∥ 0,04 | A"]],
   },
   en: {
     kicker: "Inspection · dial indicator",
@@ -49,6 +54,11 @@ const T = {
       "Chips or burrs in the centre holes: the datum is wrong.",
     ],
     model: "Scene model: deviation under the tip h(θ) = e·cos θ + a₂·cos(2θ + φ), good part e = 7.2 µm, reject e = 12.8 µm. The gap in the close-up is exaggerated (actually 0.05 mm).",
+    rigsH: "Inspection rigs in 3D",
+    rigsIntro: "Four workshop measuring stations, each a 3D model you can turn, cut open and take apart. Every number on screen comes from the same model that moves the parts.",
+    rigFilm: "Film",
+    rigOpen: "Open 3D",
+    rigs: [["formmessgeraet", "Form tester", "Roundness, radial and axial runout, cylindricity and straightness on a stepped shaft. Polar chart with least-squares circle, air bearing in section.", "○ ↗ ⌭ —"], ["kmg", "Coordinate measuring machine", "Probe datums A, B, C, fit the hole by least squares, compute the position deviation. With room temperature and a probe crash.", "⌖ 0.2 | A | B | C"], ["sinuslineal", "Sine bar", "Stack gauge blocks until the 30° face is level; then the dial only reads the angle error. With a chip under the roller.", "∠ 0.06 | A"], ["messplatte", "Surface plate", "Measure parallelism to A and flatness on a grid. Shows why too few points give values that are too small.", "∥ 0.04 | A"]],
   },
   ar: {
     kicker: "تقنيات الفحص · ساعة القياس",
@@ -73,6 +83,11 @@ const T = {
       "رايش أو نتوءات في ثقبي التمركز: المرجع غير صحيح.",
     ],
     model: "نموذج الحساب في المشهد: الانحراف تحت رأس القياس h(θ) = e·cos θ + a₂·cos(2θ + φ)، القطعة السليمة e = 7,2 µm والمعيبة e = 12,8 µm. الفجوة في اللقطة المقرّبة مكبّرة (الحقيقية 0,05 mm).",
+    rigsH: "محطات الفحص ثلاثية الأبعاد",
+    rigsIntro: "أربع محطات قياس من الورشة، كل منها نموذج ثلاثي الأبعاد يمكن تدويره وقطعه وتفكيكه. كل رقم على الشاشة يأتي من نفس النموذج الحسابي الذي يحرك الأجزاء.",
+    rigFilm: "فيلم",
+    rigOpen: "فتح ثلاثي الأبعاد",
+    rigs: [["formmessgeraet", "جهاز قياس الشكل", "الاستدارة والخفقان الدائري والمحوري والأسطوانية والاستقامة على عمود مدرّج. مخطط قطبي مع دائرة المربعات الصغرى، ومحمل هوائي في المقطع.", "○ ↗ ⌭ —"], ["kmg", "آلة القياس الإحداثية", "تحسس المراجع A وB وC، وموازنة الثقب بالمربعات الصغرى، وحساب انحراف الموقع. مع درجة حرارة الغرفة واصطدام المجس.", "⌖ 0.2 | A | B | C"], ["sinuslineal", "مسطرة الجيب", "تكديس قوالب القياس حتى يصبح السطح المائل 30° أفقيًا، فتقيس الساعة خطأ الزاوية فقط. مع شظية تحت الأسطوانة.", "∠ 0.06 | A"], ["messplatte", "لوحة القياس", "قياس التوازي مع A والاستواء على شبكة. يوضح لماذا تعطي النقاط القليلة قيمًا أصغر من الحقيقة.", "∥ 0.04 | A"]],
   },
 };
 
@@ -92,6 +107,21 @@ function show() {
   }));
   const errors = document.querySelector('[data-list="errors"]');
   errors.replaceChildren(...t.errors.map((e) => { const li = document.createElement("li"); li.textContent = e; return li; }));
+  // Prüfstände: Film und Link zur interaktiven 3D-Seite
+  const rigs = document.querySelector('[data-list="rigs"]');
+  rigs.replaceChildren(...t.rigs.map(([id, name, text, frame]) => {
+    const card = document.createElement("article"); card.className = "pf-card pf-rig";
+    const video = document.createElement("video");
+    video.setAttribute("poster", `./rigs/${id}.jpg`);
+    video.setAttribute("src", `./rigs/${id}.mp4`);
+    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "none", controls: true });
+    video.setAttribute("aria-label", `${t.rigFilm}: ${name}`);
+    const h = document.createElement("h3"); h.textContent = name;
+    const f = document.createElement("p"); f.className = "pf-rig-frame"; f.dir = "ltr"; f.textContent = frame;
+    const p = document.createElement("p"); p.textContent = text;
+    const a = document.createElement("a"); a.className = "pf-rig-open"; a.href = `./rigs/${id}.html`; a.target = "_blank"; a.rel = "noopener"; a.textContent = `${t.rigOpen} ↗`;
+    card.append(video, h, f, p, a); return card;
+  }));
 }
 select.addEventListener("change", () => { lang = select.value; try { localStorage.setItem("edl-gps-lang", lang); } catch {} show(); });
 show();

@@ -26,3 +26,13 @@
 :lang(ar) .pf-formula { direction: ltr; }
 .pf-model { color: var(--muted); font-size: .875rem; margin-top: 1.25rem; }
 @media (max-width: 860px) { .pf-grid { grid-template-columns: minmax(0, 1fr); } }
+/* Prüfstände */
+.pf-rigs { margin-top: 2rem; }
+.pf-rig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.pf-rig { display: flex; flex-direction: column; gap: .35rem; }
+.pf-rig video { width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; background: var(--soft); }
+.pf-rig h3 { margin: .4rem 0 0; }
+.pf-rig p { margin: 0; color: var(--text-secondary); }
+.pf-rig .pf-rig-frame { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--mark); }
+:lang(ar) .pf-rig .pf-rig-frame { text-align: end; }
+.pf-rig-open { margin-top: auto; padding-top: .5rem; font-weight: 600; }
